@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soal Tutorial</title>
+<style>
+:root{--navy:#0b2447;--blue:#19376d;--sky:#e8f1fb;--sky2:#cfe2f7;--line:#d6e0ee;--ok:#1b8a4b;--okbg:#e6f6ec;--no:#c62828;--nobg:#fdeaea;--tx:#1c2b44;--mu:#5d6b82}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f9fd;color:var(--tx);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 16px;border-radius:10px}
+button:hover{background:var(--sky)}
+.pri{background:var(--blue);color:#fff;border-color:var(--blue)}.pri:hover{background:var(--navy)}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1050px;margin:0 auto;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 4px;color:var(--navy)}
+.card p{margin:4px 0 12px;color:var(--mu);font-size:14px}
+.bar{height:8px;background:var(--sky2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:0}
+.lay{display:grid;grid-template-columns:1fr 260px;gap:16px}
+@media(max-width:800px){.lay{grid-template-columns:1fr}}
+.q{font-size:17px;margin:6px 0 16px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;background:#fff}
+.opt b{min-width:22px}
+.opt.sel{background:var(--sky);border-color:var(--blue)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no)}
+.opt.lock{cursor:default}
+.pem{margin-top:14px;border-top:2px solid var(--sky2);padding-top:12px}
+.pem div{padding:8px 12px;border-radius:10px;margin:6px 0;background:#f2f5fa;font-size:14.5px}
+.pem .ok{background:var(--okbg)}.pem .no{background:var(--nobg)}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.nav button{padding:8px 0;border-radius:8px}
+.nav .done{background:var(--blue);color:#fff}.nav .cur{outline:3px solid #6ea8e6}
+.nav .fl{box-shadow:inset 0 -4px 0 #f2a900}
+.row{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:14px;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.score{font-size:52px;font-weight:700;color:var(--navy)}
+.hide{display:none}
+.wrong{border-left:4px solid var(--no);padding:8px 12px;margin:8px 0;background:#fff;border-radius:8px}
+</style>
+</head>
+<body>
+<header><h1>Soal Tutorial</h1><div id="hdr"></div></header>
+<main id="app"></main>
+<script>
+const L=["A","B","C","D","E"];
+/* Format soal: t=teks soal, o=pilihan (urutan asli), k=indeks kunci (0=A), e=alasan tiap pilihan A-E */
+const PAKET=[
+{id:"p1",nama:"Paket 1",topik:"Stroke",soal:[
+{t:"1. Laki-laki, 50 tahun, dibawa oleh keluarga dengan keluhan kelemahan sesisi tubuh mendadak sejak 2 jam sebelum masuk rumah sakit. Pasien memiliki riwayat hipertensi dan diabetes sejak 6 tahun yang lalu. hasil pemeriksaan fisik didapatkan hemiparesis kiri. Pada Ct scan tidak didapatkan kesan pendarahan. Apa tatalaksana utama yang paling tepat pada pasien ini?",o:["Konsul bedah saraf CITO","Pemberian antiemetic","Pemberian terapi trombolitik segera dibawah awitan 3,5 jam","Target tekanan darah diturunkan 25% tekanan darah awal","Pemberian manitol intravena"],k:2,e:["Salah. Tidak ada perdarahan atau indikasi bedah; ini stroke iskemik akut.","Salah. Antiemetik hanya simtomatik, bukan terapi utama.","Benar. Stroke iskemik onset 2 jam, CT tanpa perdarahan: trombolisis (rtPA) dalam jendela waktu adalah tatalaksana utama.","Salah. Pada stroke iskemik akut tekanan darah tidak diturunkan agresif (kecuali sangat tinggi atau sebelum trombolisis).","Salah. Manitol hanya untuk peningkatan TIK, tidak ada indikasinya di sini."]},
+{t:"2. Seorang laki-laki berusia 62 tahun dibawa ke UGD oleh keluarganya karena mendadak tidak dapat berbicara dan tampak tidak memahami pembicaraan orang lain sejak 3 jam yang lalu. Pasien juga mengalami kelemahan pada anggota gerak kanan. Apakah gangguan bahasa yang paling tepat dialami oleh pasien tersebut?",o:["Afasia Transkortikal Motorik","Afasia Broca","Afasia Anomik","Afasia Wernicke","Afasia Global"],k:4,e:["Salah. Pemahaman dan repetisi baik pada tipe ini.","Salah. Pada Broca pemahaman relatif baik.","Salah. Pada anomik hanya sulit menamai, pemahaman baik.","Salah. Wernicke: pemahaman terganggu tetapi bicara lancar, bukan tidak dapat berbicara.","Benar. Tidak dapat berbicara dan tidak memahami sekaligus, disertai hemiparesis kanan, menunjukkan afasia global."]},
+{t:"3. Seorang laki-laki 26 th di bawa ke IGD dengan keluhan mendadak bicara cedal dan wajah mencong, keluhan dirasakan sejak 7 jam yang lalu. Pada pemeriksaan fisik didapatkan kekuatan anggota gerak kanan dan kiri normal, kekuatan 5, pemeriksaan lidah tidak ada deviasi, pada pemeriksaan saraf wajah, didapatkan mulut sedikit asimetris saat diminta mringis, bicara tidak cedal. Apa kemungkinan yang terjadi pada pasien ini ?",o:["Guillain Barre syndrome","Reversible ischemic neurological deficits","Bell's Palsy","Transient ischemic attack","Vertebrobasiler stroke"],k:3,e:["Salah. GBS: kelemahan asendens simetris dan arefleksia.","Salah. RIND pulih lebih dari 24 jam; di sini baru 7 jam.","Salah. Bell's palsy tidak disertai bicara cedal dan melibatkan dahi.","Benar. Defisit mendadak yang membaik dengan cepat (kurang dari 24 jam) sesuai TIA.","Salah. Tidak ada tanda batang otak (vertigo, diplopia, dll) dan defisit membaik."]},
+{t:"4. Seorang pasien perempuan berusia 58 tahun kontrol ke poliklinik setelah mengalami stroke iskemik hemisfer kiri 3 minggu sebelumnya. Saat ini pasien masih mengalami hemiparesis dekstra dengan kekuatan 3, gangguan komunikasi ringan, dan ketergantungan sebagian dalam merawat diri. Manakah pilihan di bawah ini yang merupakan tujuan (goal) perawatan stroke yang paling utama bagi pasien tersebut?",o:["Mencegah kekambuhan stroke dengan membatasi aktivitas fisik (bedrest)","Melakukan aktivitas sehari-hari secara optimal (mandiri fungsional).","Menghindari penggunaan alat bantu jalan agar pasien dapat berjalan normal kembali tanpa bantuan","Memulihkan kekuatan otot sisi kanan hingga mencapai skala 5/5","Pasien dapat berjalan kembali seperti sediakala tanpa bantuan dalam waktu 1 bulan"],k:1,e:["Salah. Bedrest berkepanjangan merugikan; mobilisasi dini dianjurkan.","Benar. Tujuan utama rehabilitasi stroke adalah kemandirian fungsional.","Salah. Alat bantu justru boleh dipakai untuk fungsi dan keamanan.","Salah. Pemulihan penuh 5/5 tidak realistis sebagai tujuan utama.","Salah. Target ini tidak realistis."]},
+{t:"5. Seorang pasien pasca stroke iskemik non-kardioembolik stabil dalam 1 minggu dan tidak ada kontraindikasi perdarahan. Dokter merencanakan terapi untuk mencegah stroke berulang. Apakah obat yang paling benar diberikan pada kasus ini?",o:["Statin (simvastatin).","Antiplatelet (aspirin atau clopidrogel).","Antikoagulan (warfarin atau heparin).","Antihipertensi (ACE inhibitor atau ARB).","Neuroprotektor (Citiolin atau piracetam)."],k:1,e:["Salah. Statin penting untuk lipid, tetapi bukan obat utama pencegahan sekunder yang ditanyakan.","Benar. Stroke iskemik non-kardioembolik: antiplatelet adalah terapi pencegahan sekunder utama.","Salah. Antikoagulan untuk stroke kardioembolik (mis. fibrilasi atrium).","Salah. Pelengkap pengendalian faktor risiko, bukan terapi utama.","Salah. Bukti manfaat neuroprotektor untuk pencegahan berulang tidak kuat."]},
+{t:"6. Seorang perempuan berusia 57 tahun dengan keluhan lemah anggota gerak kanan. Keluhan disertai gangguan bicara dimana pasien tidak mampu memahami perkataan lawan bicara dan tidak dapat diminta menirukan kata-kata yang dicontohkan. Di manakah kemungkinan letak lesi yang menyebabkan bicara pada pasien tersebut?",o:["Lobus frontalis","Lobus occipitalis","Lobus temporalis","Lobus parietalis","Lobus limbik"],k:2,e:["Salah. Lesi frontal (Broca) mengganggu produksi bicara, pemahaman relatif baik.","Salah. Oksipital berkaitan dengan penglihatan.","Benar. Pemahaman dan repetisi terganggu menandakan area Wernicke di lobus temporalis.","Salah. Parietal terkait fungsi sensorik dan spasial.","Salah. Limbik terkait emosi dan memori."]},
+{t:"7. Seorang laki-laki usia 57 th dibawa ke IGD karena penurunan kesadaran sejak 2 jam SMRS. Sebelumnya pasien mengeluhkan nyeri kepala hebat diikuti dengan bicara pelo dan kelemahan tubuh sebelah kanan. Pada pemeriksaan ditemukan tekanan darah 200/110, nadi 100 x/menit, RR 30 x/menit, suhu 39oC. Pemeriksaan penunjang apa yang perlu dilakukan pada pasien ini ?",o:["USG kepala","CT scan tanpa kontras","Transcranial Doppler","Pungsi Lumbal","CT scan dengan kontras"],k:1,e:["Salah. USG kepala hanya untuk bayi (fontanel terbuka).","Benar. CT scan tanpa kontras adalah baku emas awal untuk membedakan stroke hemoragik dan iskemik.","Salah. Doppler menilai aliran darah, bukan pemeriksaan awal pembeda stroke.","Salah. Berisiko pada peningkatan TIK dan tidak menjadi pemeriksaan awal.","Salah. Kontras tidak diperlukan untuk mendeteksi perdarahan akut."]},
+{t:"8. Seorang laki-laki berusia 60 tahun mengalami stroke iskemik akut akibat oklusi pada arteri serebri media dextra. Pada pemeriksaan CT scan kepala awal (jam ke-2 onset), tampak gambaran hipodensitas awal tampak girus sulcus menghilang dari pada sisi sinistra. Apakah mekanisme seluler manakah yang paling utama mendasari terbentuknya edema pada fase awal iskemia serebral tersebut?",o:["Obstruksi aliran cairan serebrospinal (LCS) pada ventrikel lateralis akibat kompresi jaringan parenkim","Eksositosis berlebihan neurotransmiter dopamin yang merusak struktur membran myelin sel glia","Penurunan tekanan osmotik intravaskular akibat hipoksia sistemik kronis","Peningkatan permeabilitas sawar darah otak (blood-brain barrier) akibat kerusakan sel endotel vaskular","Kegagalan pompa Na+/K+-ATPase akibat deplesi ATP yang memicu masuknya Na+ dan air secara masif ke dalam sel"],k:4,e:["Salah. Itu mekanisme hidrosefalus, bukan edema awal iskemia.","Salah. Yang berperan adalah glutamat, bukan dopamin.","Salah. Iskemia di sini fokal akut, bukan hipoksia sistemik kronis.","Salah. Ini terjadi pada edema vasogenik fase lanjut, bukan fase awal.","Benar. Deplesi ATP membuat pompa Na+/K+-ATPase gagal sehingga Na+ dan air masuk ke sel (edema sitotoksik)."]},
+{t:"9. Seorang pasien usia 59 tahun datang dengan bicara cedal, dari pemeriksaan tanda vital : 180/110mmHg, nadi 82x/mnt, suhu normal, respirasi normal. Pemeriksaan neurologis, saat menjulurkan lidah : asimetris mencong ke kanan. Saraf cranialis apa yang terganggu pada pasien ini ?",o:["N. Hipoglussus","N. Acusticus","N. Accesorius","N. Trigeminus","N. Vagus"],k:0,e:["Benar. N. XII (hipoglosus) mempersarafi otot lidah; deviasi lidah dan bicara cedal menunjukkan gangguannya.","Salah. N. VIII untuk pendengaran dan keseimbangan.","Salah. N. XI untuk otot trapezius dan sternokleidomastoideus.","Salah. N. V untuk sensorik wajah dan otot mengunyah.","Salah. N. X terkait uvula, palatum, dan suara (disfonia)."]},
+{t:"10. Seorang laki-laki 64 tahun tiba-tiba mengalami kelemahan pada sisi kanan tubuh dan kesulitan berbicara sejak 2 jam yang lalu. CT-scan kepala menunjukkan area hipodens di lobus frontal kiri. Apakah diagnosis yang paling mungkin pada pasien tersebut?",o:["Stroke iskemik","Stroke hemoragik","Hipoglikemia berat","Ensefalitis","Tumor otak"],k:0,e:["Benar. Defisit fokal mendadak dan area hipodens pada CT sesuai infark (stroke iskemik).","Salah. Perdarahan tampak hiperdens pada CT.","Salah. Hipoglikemia tidak menimbulkan lesi hipodens fokal seperti ini.","Salah. Ensefalitis disertai demam dan onset subakut.","Salah. Tumor onset bertahap, bukan mendadak."]}
+]},
+{id:"p2",nama:"Paket 2",topik:"Nyeri punggung bawah / HNP",soal:[]},
+{id:"p3",nama:"Paket 3",topik:"Carpal Tunnel Syndrome",soal:[
+{t:"1. Seorang laki-laki berusia 52 tahun mengalami kesemutan kronis pada tangan kanan disertai kelemahan otot thenar. Dokter ingin mengetahui derajat gangguan konduksi saraf medianus. Apakah pemeriksaan penunjang yang paling tepat?",o:["Elektromiografi","Pemeriksaan fungsi hati","Pemeriksaan darah lengkap","Pemeriksaan urinalisis","Foto polos pergelangan tangan"],k:0,e:["Benar. Pemeriksaan elektrodiagnostik (EMG/studi konduksi saraf) menilai derajat dan berat gangguan konduksi n. medianus.","Salah. Fungsi hati tidak menilai konduksi saraf.","Salah. Darah lengkap tidak menilai konduksi saraf.","Salah. Urinalisis tidak menilai konduksi saraf.","Salah. Foto polos menilai tulang, bukan fungsi saraf."]},
+{t:"2. Seorang perempuan berusia 42 tahun datang dengan keluhan kesemutan pada ibu jari, telunjuk, jari tengah, dan setengah bagian lateral jari manis. Dokter menjelaskan bahwa saraf yang mengalami gangguan berasal dari plexus brachialis. Apakah kombinasi akar saraf spinal yang membentuk nervus medianus?",o:["C5–C6","C5–C7","C8–T2","C6–T1","C5–T1"],k:3,e:["Salah. C5–C6 terlalu sedikit dan tidak mencakup serabut C8–T1 untuk otot fleksor/intrinsik tangan.","Salah. Tidak mencakup C8–T1.","Salah. Rentang ini lebih ke bawah; kontribusi n. medianus dimulai dari C6.","Benar. N. medianus dibentuk dari cabang fasciculus lateralis (C6–C7) dan medialis (C8–T1), sehingga C6–T1.","Salah. C5 umumnya tidak dihitung sebagai kontribusi utama n. medianus; C5–T1 adalah rentang seluruh plexus brachialis."]},
+{t:"3. Seorang perempuan berusia 39 tahun mengalami CTS derajat ringan. Dokter memberikan terapi konservatif berupa penggunaan wrist splint pada malam hari. Bagaimana posisi pergelangan tangan yang dianjurkan saat menggunakan bidai?",o:["Deviasi ulnar maksimal","Fleksi maksimal","Posisi netral","Deviasi radial maksimal","Ekstensi maksimal"],k:2,e:["Salah. Posisi ekstrem menaikkan tekanan terowongan karpal.","Salah. Fleksi maksimal menaikkan tekanan dalam terowongan karpal.","Benar. Posisi netral menjaga tekanan intrakarpal paling rendah.","Salah. Deviasi ekstrem menaikkan tekanan dan tidak fisiologis.","Salah. Ekstensi maksimal juga menaikkan tekanan dalam terowongan karpal."]},
+{t:"4. Seorang dokter melakukan penyuluhan mengenai CTS kepada kelompok pekerja industri. Berdasarkan epidemiologi, manakah kelompok yang memiliki kecenderungan mengalami CTS lebih tinggi?",o:["Individu dengan aktivitas tangan yang sangat minimal","Perempuan usia dewasa dengan aktivitas tangan repetitive","Lansia tanpa penyakit penyerta","Anak-anak dengan aktivitas fisik ringan","Laki-laki usia remaja tanpa aktivitas repetitive"],k:1,e:["Salah. Minim aktivitas tangan bukan faktor risiko.","Benar. CTS lebih sering pada perempuan usia dewasa dan pada pekerjaan dengan gerakan tangan repetitif.","Salah. Tanpa faktor risiko, kecenderungannya tidak lebih tinggi.","Salah. CTS jarang pada anak.","Salah. Remaja laki-laki tanpa aktivitas repetitif berisiko rendah."]},
+{t:"5. Seorang laki-laki berusia 40 tahun mengeluhkan kesemutan pada jari kelingking dan setengah medial jari manis. Pemeriksaan menunjukkan kelemahan otot intrinsik tangan. Apakah lokasi kompresi saraf yang paling mungkin?",o:["Sulcus nervi radialis","Fossa cubiti","Terowongan kubital bagian proksimal","Terowongan karpal","Kanal Guyon"],k:4,e:["Salah. Sulcus nervi radialis terkait n. radialis (wrist drop), bukan area sensorik ini.","Salah. Fossa cubiti dilalui n. medianus/radialis, bukan lokasi khas kompresi ulnaris.","Salah. Terowongan kubital adalah lokasi kompresi n. ulnaris di siku; dipilih bukan sebagai jawaban karena soal menonjolkan kelemahan otot intrinsik tangan.","Salah. Terowongan karpal menekan n. medianus (jari 1–3½).","Benar. Kelingking dan setengah medial jari manis dipersarafi n. ulnaris; kompresi di kanal Guyon (pergelangan) melemahkan otot intrinsik tangan."]},
+{t:"6. Seorang perempuan berusia 43 tahun datang dengan keluhan parestesia pada tiga setengah jari lateral tangan kanan. Keluhan memburuk pada malam hari. Pemeriksaan Phalen positif dan Tinel positif. Apakah diagnosis paling mungkin?",o:["Carpal tunnel syndrome","Cubital tunnel syndrome","Radial tunnel syndrome","Guyon tunnel syndrome","Saturday night palsy"],k:0,e:["Benar. Parestesia 3½ jari lateral, memburuk malam, Phalen dan Tinel positif adalah khas CTS.","Salah. Mengenai jari kelingking dan manis (n. ulnaris).","Salah. Radial tunnel tanpa gangguan sensorik jari 1–3½.","Salah. Guyon mengenai n. ulnaris.","Salah. Saturday night palsy adalah kelumpuhan n. radialis (wrist drop)."]},
+{t:"7. Seorang perempuan berusia 45 tahun mengeluhkan kesemutan pada tangan kanan, terutama pada malam hari. Dokter mendiagnosis Carpal Tunnel Syndrome (CTS). Bagaimanakah mekanisme terjadinya penyakit tersebut?",o:["Kompresi nervus musculocutaneus pada lengan atas","Kompresi nervus ulnaris pada kanal Guyon","Kompresi nervus axillaris pada regio aksila","Kompresi nervus medianus pada terowongan karpal","Kompresi nervus radialis pada sulcus nervi radialis"],k:3,e:["Salah. N. musculocutaneus tidak melewati terowongan karpal.","Salah. Kanal Guyon terkait n. ulnaris.","Salah. N. axillaris di aksila menyebabkan gangguan bahu.","Benar. CTS adalah neuropati kompresi n. medianus di terowongan karpal.","Salah. Kompresi di sulcus radialis menyebabkan wrist drop."]},
+{t:"8. Seorang perempuan berusia 47 tahun mengeluhkan kesemutan pada ibu jari, telunjuk, dan jari tengah yang semakin berat pada malam hari. Pasien sering menggoyangkan tangannya untuk mengurangi keluhan. Dikenal apakah fenomena tersebut?",o:["Flick sign","Wartenberg sign","Froment sign","Phalen sign","Tinel sign"],k:0,e:["Benar. Flick sign: tangan digoyangkan untuk meredakan gejala malam hari pada CTS.","Salah. Wartenberg sign: abduksi kelingking pada neuropati ulnaris.","Salah. Froment sign: kelemahan adduktor pollicis (ulnaris).","Salah. Phalen adalah tes provokasi fleksi pergelangan, bukan gerakan menggoyangkan tangan.","Salah. Tinel adalah perkusi pada n. medianus di pergelangan."]},
+{t:"9. Seorang pasien mengalami Carpal Tunnel Syndrome (CTS) dengan kelemahan gerakan oposisi ibu jari. Apakah otot yang paling mungkin mengalami gangguan akibat kompresi nervus medianus?",o:["M. flexor carpi ulnaris","M. opponens pollicis","M. abductor digiti minimi","M. interosseus dorsalis","M. adductor pollicis"],k:1,e:["Salah. Dipersarafi n. ulnaris.","Benar. M. opponens pollicis (otot thenar) dipersarafi cabang rekuren n. medianus.","Salah. Otot hipotenar, n. ulnaris.","Salah. Dipersarafi n. ulnaris.","Salah. Dipersarafi n. ulnaris."]},
+{t:"10. Seorang pasien CTS mengalami peningkatan tekanan di dalam terowongan karpal. Kondisi tersebut menyebabkan gangguan fungsi nervus medianus. Bagaimanakah mekanismenya?",o:["Peningkatan produksi neurotransmiter asetilkolin","Gangguan mikrosirkulasi demielinisasi fokal","Regenerasi akson yang berlebihan","Peningkatan konduksi impuls saraf","Peningkatan aliran darah intraneural"],k:1,e:["Salah. Bukan gangguan neurotransmiter.","Benar. Tekanan tinggi mengganggu mikrosirkulasi saraf, lalu terjadi iskemia dan demielinisasi fokal sehingga konduksi terhambat.","Salah. Yang terjadi kerusakan, bukan regenerasi berlebihan.","Salah. Konduksi justru menurun/terhambat.","Salah. Aliran darah intraneural menurun, bukan meningkat."]}
+]},
+{id:"p4",nama:"Paket 4",topik:"Kejang demam & migren",soal:[]}
+];
+const K="cbt_kedokteran_v1";
+let S=JSON.parse(localStorage.getItem(K)||"{}");
+let cur=null,i=0;
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.getElementById(s);
+const P=()=>PAKET.find(p=>p.id===cur);
+const st=()=>S[cur]=S[cur]||{a:{},f:{}};
+function home(){cur=null;$("hdr").innerHTML="";
+ $("app").innerHTML="<h2 style='color:var(--navy)'>Pilih paket soal</h2><div class='grid'>"+PAKET.map(p=>{
+  const n=p.soal.length,d=n?Object.keys((S[p.id]||{a:{}}).a).length:0;
+  return `<div class='card'><h3>${p.nama}</h3><p>${p.topik}<br>${n?n+" soal":"Soal belum dimasukkan"}</p><div class='bar'><i style='width:${n?d/n*100:0}%'></i></div><p>${d}/${n} dikerjakan</p><button class='pri' ${n?"":"disabled"} onclick="start('${p.id}')">${d?"Lanjutkan":"Mulai"}</button></div>`}).join("")+"</div>"}
+function start(id){cur=id;i=0;st();view()}
+function view(){
+ const p=P(),q=p.soal[i],s=st(),a=s.a[i],n=p.soal.length,d=Object.keys(s.a).length;
+ $("hdr").innerHTML=`<button onclick="home()">← Daftar paket</button>`;
+ const opts=q.o.map((o,j)=>{let c="opt";
+  if(a!==undefined){c+=" lock";if(j===q.k)c+=" ok";else if(j===a)c+=" no"}
+  return `<button class='${c}' onclick='pick(${j})'><b>${L[j]}.</b><span>${o}</span></button>`}).join("");
+ let pem="";
+ if(a!==undefined){pem=`<div class='pem'><b>Jawaban benar: ${L[q.k]}. ${q.o[q.k]}</b>`+q.e.map((x,j)=>`<div class='${j===q.k?"ok":j===a?"no":""}'><b>${L[j]}.</b> ${x}</div>`).join("")+"</div>"}
+ const nav=p.soal.map((_,j)=>`<button class='${s.a[j]!==undefined?"done":""} ${j===i?"cur":""} ${s.f[j]?"fl":""}' onclick='go(${j})'>${j+1}</button>`).join("");
+ $("app").innerHTML=`<div class='lay'><div class='card'>
+  <div class='meta'><span>${p.nama} · ${p.topik}</span><span>Soal ${i+1}/${n} · Progres ${d}/${n} (${Math.round(d/n*100)}%)</span></div>
+  <div class='bar'><i style='width:${d/n*100}%'></i></div>
+  <p class='q'>${q.t}</p>${opts}${pem}
+  <div class='row'><button onclick='go(i-1)' ${i?"":"disabled"}>← Sebelumnya</button>
+  <button onclick='flag()'>${s.f[i]?"⚑ Hapus tanda":"⚐ Tandai soal"}</button>
+  ${i<n-1?`<button class='pri' onclick='go(i+1)'>Selanjutnya →</button>`:`<button class='pri' onclick='finish()'>Selesai</button>`}</div></div>
+  <div class='card'><b>Navigasi soal</b><p style='font-size:13px'>Biru = dijawab · putih = belum · garis kuning = ditandai</p><div class='nav'>${nav}</div>
+  <div class='row'><button onclick='finish()'>Lihat nilai</button><button onclick='reset()'>Reset paket</button></div></div></div>`}
+function pick(j){const s=st();if(s.a[i]!==undefined)return;s.a[i]=j;sv();view()}
+function go(j){const n=P().soal.length;if(j<0||j>=n)return;i=j;view();scrollTo(0,0)}
+function flag(){const s=st();s.f[i]=!s.f[i];sv();view()}
+function reset(){if(confirm("Ulangi paket ini dari awal? Jawaban akan dihapus.")){S[cur]={a:{},f:{}};sv();i=0;view()}}
+function finish(){
+ const p=P(),s=st(),n=p.soal.length,d=Object.keys(s.a).length;
+ if(d<n&&!confirm((n-d)+" soal belum dijawab. Tetap lihat nilai?"))return;
+ let b=0,w=[];p.soal.forEach((q,j)=>{if(s.a[j]===q.k)b++;else w.push(j)});
+ const sal=w.length-(n-d);
+ $("app").innerHTML=`<div class='card' style='text-align:center'><h2 style='color:var(--navy)'>Hasil ${p.nama}</h2><div class='score'>${Math.round(b/n*100)}</div>
+ <p>Benar: <b style='color:var(--ok)'>${b}</b> · Salah: <b style='color:var(--no)'>${sal}</b> · Belum dijawab: ${n-d}</p>
+ <button class='pri' onclick='S[cur]={a:{},f:{}};sv();i=0;view()'>Ulangi ujian</button> <button onclick='home()'>Daftar paket</button></div>
+ <h3 style='color:var(--navy)'>Ringkasan soal yang perlu dipelajari</h3>`+(w.length?w.map(j=>{const q=p.soal[j],a=s.a[j];
+ return `<div class='wrong'><p><b>${q.t}</b></p><p>Jawabanmu: ${a===undefined?"belum dijawab":L[a]+". "+q.o[a]}</p><p style='color:var(--ok)'>Benar: ${L[q.k]}. ${q.o[q.k]}</p><p style='font-size:14px'>${q.e[q.k]}</p></div>`}).join(""):"<p>Semua jawaban benar. 🎉</p>")}
+home();
+</script>
+</body>
+</html>
